@@ -1,23 +1,30 @@
 /* ==========================================================================
-   Habitly — Week 1 Task
-   CodGen Frontend Internship | Layout & Habit Cards
+   Habitly — Premium Habit Tracker Layout
+   CodGen Frontend Internship | Week 1 Task Brief
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. CSS Variables & Design Guide Setup
+   1. CSS Variables & Design Guide
    -------------------------------------------------------------------------- */
 :root {
-  /* Colors from CodGen Design Guide */
-  --color-navy: #0B1F3A;             /* Header, headings, dark text */
+  /* Design Guide Colors */
+  --color-navy: #0B1F3A;             /* Header background, headings */
+  --color-navy-dark: #071527;        /* Deep navy tone for header border/shadow */
+  --color-navy-light: #1E3A63;       /* Lighter navy for subtler elements */
+
   --color-teal: #14B8A6;             /* Buttons, accents, streak highlights */
-  --color-teal-hover: #0D9488;       /* Hover state for buttons */
-  --color-teal-light: #F0FDFA;       /* Light teal background tint */
-  --color-teal-border: #99F6E4;      /* Soft teal border */
+  --color-teal-hover: #0D9488;       /* Darker teal for button hover */
+  --color-teal-light: #F0FDFA;       /* Very light teal tint */
+  --color-teal-border: #99F6E4;      /* Soft teal border for badges */
+
   --color-bg: #F8FAFC;               /* Page background */
   --color-card: #FFFFFF;             /* Habit and stat cards */
-  --color-border: #E2E8F0;           /* Subtle card/header borders */
-  --color-text-muted: #64748B;       /* Subheadings, secondary copy */
-  --color-text-light: #94A3B8;       /* Muted badges */
+  --color-border: #E2E8F0;           /* Soft card borders */
+  --color-border-subtle: #F1F5F9;
+
+  --color-text-main: #0B1F3A;        /* Primary reading text */
+  --color-text-muted: #64748B;       /* Subtitles, secondary copy */
+  --color-text-light: #94A3B8;       /* Footnotes & placeholder text */
 
   /* Spacing in Multiples of 8px */
   --space-8: 8px;
@@ -27,19 +34,22 @@
   --space-40: 40px;
   --space-48: 48px;
 
-  /* Card Geometry & Shadows */
+  /* Card Radius & Shadows */
   --radius-card: 12px;
+  --radius-sm: 8px;
   --radius-pill: 9999px;
-  --shadow-soft: 0 4px 6px -1px rgba(11, 31, 58, 0.05), 0 2px 4px -2px rgba(11, 31, 58, 0.03);
-  --shadow-hover: 0 10px 15px -3px rgba(11, 31, 58, 0.08), 0 4px 6px -4px rgba(11, 31, 58, 0.04);
+
+  /* Soft, modern shadows matching design brief */
+  --shadow-soft: 0 4px 16px -2px rgba(11, 31, 58, 0.06), 0 2px 6px -1px rgba(11, 31, 58, 0.04);
+  --shadow-hover: 0 12px 28px -4px rgba(11, 31, 58, 0.12), 0 4px 8px -2px rgba(11, 31, 58, 0.04);
 
   /* Typography */
-  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --transition-default: all 0.2s ease-in-out;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* --------------------------------------------------------------------------
-   2. Reset & Base Styles
+   2. Base Reset & Layout
    -------------------------------------------------------------------------- */
 *,
 *::before,
@@ -52,7 +62,7 @@
 body {
   font-family: var(--font-family);
   background-color: var(--color-bg);
-  color: var(--color-navy);
+  color: var(--color-text-main);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
@@ -60,7 +70,6 @@ body {
   flex-direction: column;
 }
 
-/* Reusable Layout Container */
 .container {
   width: 100%;
   max-width: 1200px;
@@ -71,16 +80,15 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   3. Header
-   Requirements: Habitly name and logo/emoji, date shown as plain text
+   3. Header (Navy #0B1F3A as per Design Guide)
    -------------------------------------------------------------------------- */
 .app-header {
-  background-color: var(--color-card);
-  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-navy);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 16px rgba(11, 31, 58, 0.15);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 1px 3px rgba(11, 31, 58, 0.04);
 }
 
 .header-container {
@@ -94,29 +102,57 @@ body {
 .brand {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-16);
 }
 
-.brand-emoji {
-  font-size: 1.75rem;
+.brand-logo {
+  font-size: 1.85rem;
   line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
 }
 
 .brand-name {
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   font-weight: 800;
-  color: var(--color-navy);
+  color: #FFFFFF;
   letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.brand-tagline {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-teal);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .header-date {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  backdrop-filter: blur(8px);
+}
+
+.date-icon {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 /* --------------------------------------------------------------------------
-   4. Main Content
+   4. Main Content Area
    -------------------------------------------------------------------------- */
 .main-content {
   flex: 1;
@@ -124,9 +160,25 @@ body {
   padding-bottom: var(--space-48);
 }
 
+.page-intro {
+  margin-bottom: var(--space-32);
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-8);
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
 /* --------------------------------------------------------------------------
    5. Summary Row (3 Stat Cards)
-   Requirements: 3 stat cards with hard-coded values (Done today, Best streak, This week)
    -------------------------------------------------------------------------- */
 .summary-section {
   margin-bottom: var(--space-40);
@@ -144,80 +196,147 @@ body {
   border-radius: var(--radius-card);
   padding: var(--space-24);
   box-shadow: var(--shadow-soft);
-  transition: var(--transition-default);
+  transition: var(--transition);
   display: flex;
   flex-direction: column;
 }
 
 .stat-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
   border-color: var(--color-teal);
 }
 
-.stat-header {
+.stat-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-16);
 }
 
-.stat-title {
+.stat-label {
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--color-text-muted);
-  text-transform: capitalize;
 }
 
-.stat-emoji {
-  font-size: 1.25rem;
-  line-height: 1;
+.stat-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.stat-icon-teal {
+  background-color: #ECFDF5;
+  border: 1px solid #A7F3D0;
+}
+
+.stat-icon-amber {
+  background-color: #FFFBEB;
+  border: 1px solid #FDE68A;
+}
+
+.stat-icon-blue {
+  background-color: #EFF6FF;
+  border: 1px solid #BFDBFE;
+}
+
+.stat-value-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-16);
 }
 
 .stat-value {
-  font-size: 2rem;
+  font-size: 2.25rem;
   font-weight: 800;
   color: var(--color-navy);
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
-.stat-subtitle {
-  font-size: 0.8125rem;
-  color: var(--color-teal);
-  font-weight: 600;
-  margin-top: var(--space-8);
+.stat-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px var(--space-8);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-teal-light);
+  color: var(--color-teal-hover);
+  border: 1px solid var(--color-teal-border);
+}
+
+.badge-streak {
+  background-color: #FFFBEB;
+  color: #B45309;
+  border-color: #FDE68A;
+}
+
+.stat-progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-top: auto;
+}
+
+.stat-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #14B8A6 0%, #0D9488 100%);
+  border-radius: var(--radius-pill);
 }
 
 /* --------------------------------------------------------------------------
-   6. Habit Cards Section & Grid
-   Requirements: At least 5 cards in a grid.
-   Each has an emoji, habit name, streak (e.g. 7 days), and visible 'Complete' button.
+   6. Habit Cards Grid (At least 5 cards)
    -------------------------------------------------------------------------- */
 .habits-section {
   width: 100%;
 }
 
-.section-title-wrap {
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
   margin-bottom: var(--space-24);
+  flex-wrap: wrap;
+  gap: var(--space-16);
 }
 
-.section-heading {
-  font-size: 1.375rem;
+.section-title {
+  font-size: 1.5rem;
   font-weight: 800;
   color: var(--color-navy);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-.section-subheading {
+.section-desc {
   font-size: 0.9375rem;
   color: var(--color-text-muted);
   margin-top: 4px;
 }
 
+.count-pill {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  padding: 6px var(--space-16);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04);
+}
+
+/* Responsive Grid */
 .habits-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-24);
 }
 
@@ -230,121 +349,200 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: var(--transition-default);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
 }
 
+.habit-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: transparent;
+  transition: var(--transition);
+}
+
+/* Hover state on cards */
 .habit-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   box-shadow: var(--shadow-hover);
   border-color: var(--color-teal);
 }
 
-.card-top {
+.habit-card:hover::before {
+  background: linear-gradient(90deg, var(--color-teal) 0%, #0D9488 100%);
+}
+
+.card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: var(--space-16);
 }
 
-.habit-emoji {
-  font-size: 2rem;
-  line-height: 1;
+.habit-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: var(--transition);
 }
 
-.streak-badge {
+.habit-card:hover .habit-icon-wrapper {
+  background-color: var(--color-teal-light);
+  border-color: var(--color-teal-border);
+  transform: scale(1.05);
+}
+
+.streak-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   background-color: var(--color-teal-light);
   color: var(--color-teal-hover);
   border: 1px solid var(--color-teal-border);
-  padding: 4px 10px;
+  padding: 4px var(--space-8);
   border-radius: var(--radius-pill);
   font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+}
+
+.fire-icon {
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.card-body {
+  margin-bottom: var(--space-24);
 }
 
 .habit-name {
-  font-size: 1.125rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--color-navy);
+  letter-spacing: -0.015em;
   margin-bottom: var(--space-8);
   line-height: 1.3;
 }
 
-.habit-desc {
+.habit-description {
   font-size: 0.875rem;
   color: var(--color-text-muted);
-  line-height: 1.4;
-  margin-bottom: var(--space-24);
+  line-height: 1.45;
+  margin-bottom: var(--space-16);
 }
 
-.card-action {
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.tag-pill {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px var(--space-8);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border-subtle);
+  color: var(--color-navy);
+}
+
+.schedule-pill {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.card-footer {
   margin-top: auto;
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border-subtle);
 }
 
+/* Complete Button: Teal #14B8A6, 12px radius, hover states */
 .btn-complete {
   width: 100%;
   padding: var(--space-8) var(--space-16);
+  min-height: 42px;
   font-family: inherit;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #FFFFFF;
   background-color: var(--color-teal);
   border: none;
   border-radius: var(--radius-card);
   cursor: pointer;
-  transition: var(--transition-default);
-  box-shadow: 0 2px 4px rgba(20, 184, 166, 0.2);
+  transition: var(--transition);
+  box-shadow: 0 2px 6px rgba(20, 184, 166, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+/* Hover state on button */
 .btn-complete:hover {
   background-color: var(--color-teal-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(20, 184, 166, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(20, 184, 166, 0.35);
 }
 
 .btn-complete:active {
   transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(20, 184, 166, 0.2);
 }
 
 /* --------------------------------------------------------------------------
    7. Footer
-   Requirements: 'Built with the CodGen Frontend Internship | codgen.in'
    -------------------------------------------------------------------------- */
 .app-footer {
-  background-color: var(--color-card);
+  background-color: #FFFFFF;
   border-top: 1px solid var(--color-border);
-  padding: var(--space-24) 0;
+  padding: var(--space-32) 0;
   margin-top: auto;
   text-align: center;
 }
 
-.footer-container p {
+.footer-text {
   font-size: 0.875rem;
   color: var(--color-text-muted);
+  font-weight: 500;
 }
 
-.footer-container a {
+.footer-text a {
   color: var(--color-teal);
+  font-weight: 700;
   text-decoration: none;
-  font-weight: 600;
-  transition: var(--transition-default);
+  transition: var(--transition);
 }
 
-.footer-container a:hover {
+.footer-text a:hover {
   color: var(--color-teal-hover);
   text-decoration: underline;
 }
 
 /* --------------------------------------------------------------------------
-   8. Responsive Design
-   Requirements: Look good at 360px (phone), 768px (tablet) and 1280px (laptop).
-   One column on phones, multi-column grid on larger screens.
+   8. Responsive Design (Phone 360px, Tablet 768px, Laptop 1280px)
    -------------------------------------------------------------------------- */
 
-/* Tablet (768px and down) */
+/* Tablet (768px to 1024px) */
+@media (max-width: 1024px) {
+  .habits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   .container {
     padding-left: var(--space-16);
@@ -366,34 +564,38 @@ body {
   }
 
   .stat-value {
-    font-size: 1.5rem;
+    font-size: 1.625rem;
   }
 
   .habits-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-16);
   }
+
+  .habit-card {
+    padding: var(--space-16);
+  }
 }
 
-/* Phone (Below 600px down to 360px) */
-@media (max-width: 600px) {
+/* Phone (<= 640px down to 360px) */
+@media (max-width: 640px) {
   .header-container {
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-8);
+    gap: var(--space-16);
     padding-top: var(--space-16);
     padding-bottom: var(--space-16);
   }
 
-  .brand-name {
-    font-size: 1.25rem;
+  .page-title {
+    font-size: 1.375rem;
   }
 
-  .header-date {
-    font-size: 0.8125rem;
+  .page-subtitle {
+    font-size: 0.875rem;
   }
 
-  /* One column on phones for both summary stats and habit cards */
+  /* One column on phones as required by the brief */
   .summary-grid {
     grid-template-columns: 1fr;
     gap: var(--space-16);
@@ -404,12 +606,13 @@ body {
     gap: var(--space-16);
   }
 
-  .habit-card {
-    padding: var(--space-16);
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
-/* Large Screens (1280px and above) */
+/* Laptop (1280px and above) */
 @media (min-width: 1280px) {
   .container {
     max-width: 1200px;
@@ -417,5 +620,6 @@ body {
 
   .habits-grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-24);
   }
 }
