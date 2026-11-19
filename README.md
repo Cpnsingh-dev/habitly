@@ -1,42 +1,42 @@
-# Habitly — Daily Habit Tracker 🚀
+# Habitly — Daily Habit Tracker 🎯
 
-> **CodGen Frontend Internship — Week 1 Task Submission**  
-> **Intern:** Chandra Pratap Narayan Singh  
+> **CodGen Frontend Internship | Week 1 Task Submission**  
+> **Topic:** Layout & Habit Cards  
+> **Student:** Chandra Pratap Narayan Singh  
 > **Repository:** [https://github.com/Cpnsingh-dev/habitly](https://github.com/Cpnsingh-dev/habitly)  
-> **Live GitHub Pages URL:** [https://cpnsingh-dev.github.io/habitly/](https://cpnsingh-dev.github.io/habitly/)
+> **Live Site (GitHub Pages):** [https://cpnsingh-dev.github.io/habitly/](https://cpnsingh-dev.github.io/habitly/)
 
 ---
 
-## 📌 Project Overview
-**Habitly** is a clean, modern, and accessible daily habit tracker interface designed and developed for Week 1 of the **CodGen Frontend Internship**.
+## 📋 Requirements Checklist & Verification
 
-### ✨ Week 1 Deliverables:
-- **Header**: Navigation bar with brand logo, live status, and action buttons.
-- **Summary Stats**: Responsive row of statistics tracking total habits, today's completion rate with progress indicator, longest active streak, and weekly success rate.
-- **Habit Cards Grid**: Interactive grid showcasing 6 habit cards with category badges, streaks, a 7-day visual consistency tracker, and check-in status.
-- **Pure HTML & CSS**: Built completely with semantic HTML5 and responsive modern CSS3 (Flexbox & CSS Grid, custom properties, zero JavaScript as instructed).
-- **Responsive Design**: Fluid and optimized layout for mobile devices, tablets, and laptops/desktops.
-
----
-
-## 🛠️ Tech Stack
-- **HTML5**: Semantic elements (`<header>`, `<main>`, `<section>`, `<article>`, `<footer>`).
-- **CSS3**: CSS Custom Variables, Modern CSS Grid & Flexbox, Media Queries, Smooth Hover Transitions.
-- **Zero JavaScript**: Clean layout foundation adhering to Week 1 constraints.
+| Requirement | Implementation | Status |
+|-------------|----------------|--------|
+| **Header** | Habitly name, logo/emoji (🎯), and plain text date ("Friday, 6 November") | ✅ Verified |
+| **Summary Row** | 3 stat cards: `Done today 3/5`, `Best streak 12 days`, `This week 78%` | ✅ Verified |
+| **Habit Cards** | 6 cards in a grid, each with emoji, habit name, streak (`7 days`), and visible 'Complete' button | ✅ Verified |
+| **Footer** | Exact text: `Built with the CodGen Frontend Internship \| codgen.in` | ✅ Verified |
+| **Semantic HTML** | Used `<header>`, `<main>`, `<section>`, `<article>`, and `<footer>` tags | ✅ Verified |
+| **CSS Variables** | Defined colors (`#0B1F3A`, `#14B8A6`, `#F8FAFC`, `#FFFFFF`) and spacing (multiples of 8px) in `:root` | ✅ Verified |
+| **Flexbox & Grid** | CSS Grid and Flexbox powering 100% of the layout | ✅ Verified |
+| **Responsive** | Tested at **360px** (1 column), **768px** (tablet 2-column), and **1280px** (laptop 3-column) | ✅ Verified |
+| **Hover States** | Interactive hover states on both cards and 'Complete' buttons | ✅ Verified |
+| **Zero JavaScript** | Pure HTML5 and CSS3 as requested for Week 1 | ✅ Verified |
 
 ---
 
-## 📱 Responsive Breakpoints
-- **Mobile Phones** (`< 640px`): Single column stacked layout, compact controls.
-- **Tablets** (`641px - 1024px`): 2-column stats and 2-column habit cards grid.
-- **Laptops & Desktops** (`> 1024px`): 4-column summary stats row and 3-column habit grid.
+## 🎨 Design Guide Compliance
+- **Navy (`#0B1F3A`)**: Header, brand name, and headings.
+- **Teal (`#14B8A6`)**: Buttons, accents, streak highlights, and links.
+- **Background (`#F8FAFC`)**: Page background.
+- **Cards**: White (`#FFFFFF`) with soft shadow and `12px` border-radius.
+- **Font**: Google Fonts **Inter** with system font fallbacks.
+- **Spacing**: Multiples of 8px (`8px`, `16px`, `24px`, `32px`, `40px`, `48px`).
 
 ---
 
-## 🌐 Live Deployment Instructions
-This project is deployed using **GitHub Pages**:
+## 🚀 How to Enable GitHub Pages
 1. Go to repository **Settings** &rarr; **Pages**.
 2. Under **Build and deployment**, select `Deploy from a branch`.
-3. Choose branch: `main` and folder: `/ (root)`.
-4. Click **Save**. The page will be live at:  
-   👉 **`https://cpnsingh-dev.github.io/habitly/`**
+3. Set **Branch** to `main` and folder to `/ (root)`, then click **Save**.
+4. Access live URL: [https://cpnsingh-dev.github.io/habitly/](https://cpnsingh-dev.github.io/habitly/)
