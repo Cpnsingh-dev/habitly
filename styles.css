@@ -1,30 +1,38 @@
-/* ==========================================================================
-   Habitly — Premium Habit Tracker Layout
-   CodGen Frontend Internship | Week 1 Task Brief
-   ========================================================================== */
-
 /* --------------------------------------------------------------------------
    1. CSS Variables & Design Guide
    -------------------------------------------------------------------------- */
 :root {
   /* Design Guide Colors */
-  --color-navy: #0B1F3A;             /* Header background, headings */
-  --color-navy-dark: #071527;        /* Deep navy tone for header border/shadow */
-  --color-navy-light: #1E3A63;       /* Lighter navy for subtler elements */
+  --color-navy: #0B1F3A;
+  /* Header background, headings */
+  --color-navy-dark: #071527;
+  /* Deep navy tone for header border/shadow */
+  --color-navy-light: #1E3A63;
+  /* Lighter navy for subtler elements */
 
-  --color-teal: #14B8A6;             /* Buttons, accents, streak highlights */
-  --color-teal-hover: #0D9488;       /* Darker teal for button hover */
-  --color-teal-light: #F0FDFA;       /* Very light teal tint */
-  --color-teal-border: #99F6E4;      /* Soft teal border for badges */
+  --color-teal: #14B8A6;
+  /* Buttons, accents, streak highlights */
+  --color-teal-hover: #0D9488;
+  /* Darker teal for button hover */
+  --color-teal-light: #F0FDFA;
+  /* Very light teal tint */
+  --color-teal-border: #99F6E4;
+  /* Soft teal border for badges */
 
-  --color-bg: #F8FAFC;               /* Page background */
-  --color-card: #FFFFFF;             /* Habit and stat cards */
-  --color-border: #E2E8F0;           /* Soft card borders */
+  --color-bg: #F8FAFC;
+  /* Page background */
+  --color-card: #FFFFFF;
+  /* Habit and stat cards */
+  --color-border: #E2E8F0;
+  /* Soft card borders */
   --color-border-subtle: #F1F5F9;
 
-  --color-text-main: #0B1F3A;        /* Primary reading text */
-  --color-text-muted: #64748B;       /* Subtitles, secondary copy */
-  --color-text-light: #94A3B8;       /* Footnotes & placeholder text */
+  --color-text-main: #0B1F3A;
+  /* Primary reading text */
+  --color-text-muted: #64748B;
+  /* Subtitles, secondary copy */
+  --color-text-light: #94A3B8;
+  /* Footnotes & placeholder text */
 
   /* Spacing in Multiples of 8px */
   --space-8: 8px;
@@ -68,6 +76,18 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .container {
@@ -175,6 +195,92 @@ body {
 .page-subtitle {
   font-size: 1rem;
   color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4b. Daily Quote Card
+   -------------------------------------------------------------------------- */
+.quote-section {
+  margin-bottom: var(--space-32);
+}
+
+.quote-card {
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-card);
+  padding: var(--space-24);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-icon-wrap {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--radius-card);
+  background-color: rgba(20, 184, 166, 0.16);
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.quote-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.quote-eyebrow {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-teal);
+  margin-bottom: 4px;
+}
+
+.quote-text {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #FFFFFF;
+}
+
+.quote-author {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #CBD5E1;
+}
+
+.btn-quote-refresh {
+  flex-shrink: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-pill);
+  padding: var(--space-8) var(--space-16);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-quote-refresh:hover {
+  background-color: rgba(20, 184, 166, 0.25);
+  border-color: var(--color-teal);
+}
+
+.btn-quote-refresh:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 /* --------------------------------------------------------------------------
@@ -291,6 +397,149 @@ body {
   height: 100%;
   background: linear-gradient(90deg, #14B8A6 0%, #0D9488 100%);
   border-radius: var(--radius-pill);
+  transition: width 0.35s ease;
+}
+
+/* --------------------------------------------------------------------------
+   5b. Add Habit Section
+   -------------------------------------------------------------------------- */
+.add-habit-section {
+  margin-bottom: var(--space-40);
+}
+
+.add-habit-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-24);
+  box-shadow: var(--shadow-soft);
+}
+
+.add-habit-header {
+  margin-bottom: var(--space-16);
+}
+
+.add-habit-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.02em;
+}
+
+.add-habit-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.add-habit-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.emoji-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.emoji-option {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.emoji-option:hover {
+  border-color: var(--color-teal);
+  background-color: var(--color-teal-light);
+  transform: translateY(-2px);
+}
+
+.emoji-option.is-selected {
+  border-color: var(--color-teal);
+  background-color: var(--color-teal-light);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.25);
+}
+
+.add-habit-input-row {
+  display: flex;
+  gap: var(--space-16);
+  align-items: stretch;
+}
+
+.habit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px var(--space-16);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-navy);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  transition: var(--transition);
+}
+
+.habit-input::placeholder {
+  color: var(--color-text-light);
+}
+
+.habit-input:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+}
+
+.habit-input.is-error {
+  border-color: #EF4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+}
+
+.btn-add {
+  flex-shrink: 0;
+  padding: 12px var(--space-24);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background-color: var(--color-navy);
+  border: none;
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 6px rgba(11, 31, 58, 0.18);
+}
+
+.btn-add:hover {
+  background-color: var(--color-teal-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(13, 148, 136, 0.28);
+}
+
+.btn-add:active {
+  transform: translateY(0);
+}
+
+.form-feedback {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #DC2626;
+  min-height: 1.25em;
+}
+
+.form-feedback:empty {
+  display: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -380,7 +629,36 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-8);
   margin-bottom: var(--space-16);
+}
+
+.card-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.btn-delete {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.btn-delete:hover {
+  background-color: #FEF2F2;
+  border-color: #FECACA;
+  color: #DC2626;
 }
 
 .habit-icon-wrapper {
@@ -503,6 +781,70 @@ body {
   box-shadow: 0 2px 4px rgba(20, 184, 166, 0.2);
 }
 
+/* Completed Card & Button State */
+.habit-card.is-completed {
+  border-color: var(--color-teal-border);
+  background-color: #FAFFFE;
+}
+
+.habit-card.is-completed::before {
+  background: linear-gradient(90deg, var(--color-teal) 0%, #0D9488 100%);
+}
+
+.habit-card.is-completed .habit-icon-wrapper {
+  background-color: var(--color-teal-light);
+  border-color: var(--color-teal-border);
+}
+
+.streak-pill.is-done {
+  background-color: #ECFDF5;
+  color: #047857;
+  border-color: #A7F3D0;
+}
+
+.btn-complete.is-done {
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(11, 31, 58, 0.2);
+}
+
+.btn-complete.is-done:hover {
+  background-color: var(--color-navy-light);
+  box-shadow: 0 6px 14px rgba(11, 31, 58, 0.28);
+}
+
+/* Empty State */
+.empty-state {
+  grid-column: 1 / -1;
+  background-color: var(--color-card);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-48) var(--space-24);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.empty-state-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: var(--space-8);
+}
+
+.empty-state-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-navy);
+}
+
+.empty-state-desc {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  max-width: 420px;
+}
+
 /* --------------------------------------------------------------------------
    7. Footer
    -------------------------------------------------------------------------- */
@@ -609,6 +951,21 @@ body {
   .section-header {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .quote-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+    padding: var(--space-16);
+  }
+
+  .add-habit-card {
+    padding: var(--space-16);
+  }
+
+  .add-habit-input-row {
+    flex-direction: column;
   }
 }
 

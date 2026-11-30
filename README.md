@@ -1,33 +1,32 @@
 # Habitly — Daily Habit Tracker 🎯
 
-> **CodGen Frontend Internship | Week 1 Task Submission**  
-> **Topic:** Layout & Habit Cards  
+> **CodGen Frontend Internship | Week 2 Task Submission**  
+> **Topic:** Make Habitly Work (State, DOM, `localStorage`, `fetch`)  
 > **Student:** Chandra Pratap Narayan Singh  
 > **Repository:** [https://github.com/Cpnsingh-dev/habitly](https://github.com/Cpnsingh-dev/habitly)  
 > **Live Site (GitHub Pages):** [https://cpnsingh-dev.github.io/habitly/](https://cpnsingh-dev.github.io/habitly/)
 
 ---
 
-## 📋 Requirements Checklist & Verification
+## 📋 Week 2 Requirements Checklist
 
 | Requirement | Implementation | Status |
 |-------------|----------------|--------|
-| **Header** | Habitly name, logo/emoji (🎯), and plain text date ("Friday, 6 November") | ✅ Verified |
-| **Summary Row** | 3 stat cards: `Done today 3/5`, `Best streak 12 days`, `This week 78%` | ✅ Verified |
-| **Habit Cards** | 6 cards in a grid, each with emoji, habit name, streak (`7 days`), and visible 'Complete' button | ✅ Verified |
-| **Footer** | Exact text: `Built with the CodGen Frontend Internship \| codgen.in` | ✅ Verified |
-| **Semantic HTML** | Used `<header>`, `<main>`, `<section>`, `<article>`, and `<footer>` tags | ✅ Verified |
-| **CSS Variables** | Defined colors (`#0B1F3A`, `#14B8A6`, `#F8FAFC`, `#FFFFFF`) and spacing (multiples of 8px) in `:root` | ✅ Verified |
-| **Flexbox & Grid** | CSS Grid and Flexbox powering 100% of the layout | ✅ Verified |
-| **Responsive** | Tested at **360px** (1 column), **768px** (tablet 2-column), and **1280px** (laptop 3-column) | ✅ Verified |
-| **Hover States** | Interactive hover states on both cards and 'Complete' buttons | ✅ Verified |
-| **Zero JavaScript** | Pure HTML5 and CSS3 as requested for Week 1 | ✅ Verified |
+| **Data First** | Habits stored as an array of objects `{ id, name, emoji, completedDates: [] }` in `app.js`; no hard-coded cards in `index.html` | ✅ Verified |
+| **Render Function** | `createHabitCard(habit)` + `render()` redraw all cards via `habits.map(createHabitCard).join('')` on every state change | ✅ Verified |
+| **Add Habit** | Form with emoji picker row, text input (Enter key + Add button), and inline validation for empty or duplicate names | ✅ Verified |
+| **Complete Today** | Toggles `new Date().toLocaleDateString('en-CA')` in `completedDates`; distinct completed styling on card & button | ✅ Verified |
+| **Delete Habit** | Delete button on each card with confirmation dialog before removal | ✅ Verified |
+| **Live Summary** | `Done today` stat (`X/Y`, `% Done`, progress bar) and active count pill update automatically | ✅ Verified |
+| **Empty State** | Friendly empty-state card displayed when `habits` is empty | ✅ Verified |
+| **`localStorage` Persistence** | Reads and writes wrapped in `try/catch` using `JSON.parse` / `JSON.stringify` | ✅ Verified |
+| **Daily Quote Card** | Async/await fetch from `https://dummyjson.com/quotes/random` with `'Loading...'` state and local fallback quotes on error | ✅ Verified |
 
 ---
 
 ## 🎨 Design Guide Compliance
-- **Navy (`#0B1F3A`)**: Header, brand name, and headings.
-- **Teal (`#14B8A6`)**: Buttons, accents, streak highlights, and links.
+- **Navy (`#0B1F3A`)**: Header, brand name, headings, and completed states.
+- **Teal (`#14B8A6`)**: Primary action buttons, progress bar, accents, and links.
 - **Background (`#F8FAFC`)**: Page background.
 - **Cards**: White (`#FFFFFF`) with soft shadow and `12px` border-radius.
 - **Font**: Google Fonts **Inter** with system font fallbacks.
@@ -35,8 +34,8 @@
 
 ---
 
-## 🚀 How to Enable GitHub Pages
-1. Go to repository **Settings** &rarr; **Pages**.
-2. Under **Build and deployment**, select `Deploy from a branch`.
-3. Set **Branch** to `main` and folder to `/ (root)`, then click **Save**.
+## 🚀 How to Run Locally or Deploy on GitHub Pages
+1. Open `index.html` directly in a browser or serve the folder with any static HTTP server.
+2. Push changes to the `main` branch of `Cpnsingh-dev/habitly`.
+3. In repository **Settings** → **Pages**, deploy from `main` / `/ (root)`.
 4. Access live URL: [https://cpnsingh-dev.github.io/habitly/](https://cpnsingh-dev.github.io/habitly/)

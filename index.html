@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Habitly - A modern, clean, and responsive habit tracker built with pure HTML and CSS for CodGen Frontend Internship Week 1.">
+  <meta name="description" content="Habitly - A modern, interactive, and responsive daily habit tracker built with HTML, CSS, and JavaScript for CodGen Frontend Internship Week 2.">
   <title>Habitly — Daily Habit Tracker</title>
   
   <!-- Inter font from Google Fonts as per Design Guide -->
@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
 
@@ -29,7 +30,7 @@
       </div>
       <div class="header-date">
         <span class="date-icon" aria-hidden="true">📅</span>
-        <time datetime="2026-11-06">Friday, 6 November</time>
+        <time id="header-date" datetime=""></time>
       </div>
     </div>
   </header>
@@ -47,12 +48,29 @@
       </div>
 
       <!-- =====================================================================
-           3. Summary Row: 3 Stat Cards (Hard-coded values from brief)
+           2b. Daily Quote Card (Fetched from dummyjson.com with fallback)
+           ===================================================================== -->
+      <section class="quote-section" aria-label="Daily Inspiration">
+        <article class="quote-card" id="quote-card">
+          <div class="quote-icon-wrap" aria-hidden="true">💬</div>
+          <div class="quote-content">
+            <span class="quote-eyebrow">Daily Quote</span>
+            <blockquote class="quote-text" id="quote-text">Loading...</blockquote>
+            <p class="quote-author" id="quote-author"></p>
+          </div>
+          <button type="button" class="btn-quote-refresh" id="quote-refresh" aria-label="Load another quote" title="New quote">
+            ↻ New Quote
+          </button>
+        </article>
+      </section>
+
+      <!-- =====================================================================
+           3. Summary Row: Live 'Done today' + Week 3 preview cards
            ===================================================================== -->
       <section class="summary-section" aria-label="Summary Statistics">
         <div class="summary-grid">
 
-          <!-- Stat Card 1: Done today 3/5 -->
+          <!-- Stat Card 1: Done today (Live) -->
           <article class="stat-card">
             <div class="stat-card-header">
               <span class="stat-label">Done today</span>
@@ -61,15 +79,15 @@
               </div>
             </div>
             <div class="stat-value-wrap">
-              <p class="stat-value">3/5</p>
-              <span class="stat-badge">60% Done</span>
+              <p class="stat-value" id="done-today-value">0/0</p>
+              <span class="stat-badge" id="done-today-badge">0% Done</span>
             </div>
             <div class="stat-progress-track" aria-hidden="true">
-              <div class="stat-progress-bar" style="width: 60%;"></div>
+              <div class="stat-progress-bar" id="done-today-progress" style="width: 0%;"></div>
             </div>
           </article>
 
-          <!-- Stat Card 2: Best streak 12 days -->
+          <!-- Stat Card 2: Total check-ins / Best streak (Week 3) -->
           <article class="stat-card">
             <div class="stat-card-header">
               <span class="stat-label">Best streak</span>
@@ -78,15 +96,15 @@
               </div>
             </div>
             <div class="stat-value-wrap">
-              <p class="stat-value">12 days</p>
-              <span class="stat-badge badge-streak">Personal Best</span>
+              <p class="stat-value">—</p>
+              <span class="stat-badge badge-streak">Week 3</span>
             </div>
             <div class="stat-progress-track" aria-hidden="true">
-              <div class="stat-progress-bar" style="width: 85%;"></div>
+              <div class="stat-progress-bar" style="width: 0%;"></div>
             </div>
           </article>
 
-          <!-- Stat Card 3: This week 78% -->
+          <!-- Stat Card 3: Weekly chart / This week (Week 3) -->
           <article class="stat-card">
             <div class="stat-card-header">
               <span class="stat-label">This week</span>
@@ -95,11 +113,11 @@
               </div>
             </div>
             <div class="stat-value-wrap">
-              <p class="stat-value">78%</p>
-              <span class="stat-badge">+12% vs last</span>
+              <p class="stat-value">—</p>
+              <span class="stat-badge">Week 3</span>
             </div>
             <div class="stat-progress-track" aria-hidden="true">
-              <div class="stat-progress-bar" style="width: 78%;"></div>
+              <div class="stat-progress-bar" style="width: 0%;"></div>
             </div>
           </article>
 
@@ -107,8 +125,44 @@
       </section>
 
       <!-- =====================================================================
-           4. Habit Cards Grid: At least 5 cards (6 included)
-           Each with emoji, habit name, streak (e.g. 7 days), & visible 'Complete' button
+           4. Add Habit Form
+           ===================================================================== -->
+      <section class="add-habit-section" aria-label="Add a New Habit">
+        <div class="add-habit-card">
+          <div class="add-habit-header">
+            <h2 class="add-habit-title">Add a New Habit</h2>
+            <p class="add-habit-subtitle">Pick an icon, enter a habit name, and press Enter or click Add.</p>
+          </div>
+          <form id="add-habit-form" class="add-habit-form" novalidate>
+            <div class="emoji-picker" id="emoji-picker" role="group" aria-label="Choose habit emoji">
+              <button type="button" class="emoji-option is-selected" data-emoji="🧘" aria-pressed="true" aria-label="Meditation emoji">🧘</button>
+              <button type="button" class="emoji-option" data-emoji="💧" aria-pressed="false" aria-label="Water emoji">💧</button>
+              <button type="button" class="emoji-option" data-emoji="💻" aria-pressed="false" aria-label="Coding emoji">💻</button>
+              <button type="button" class="emoji-option" data-emoji="🏃" aria-pressed="false" aria-label="Running emoji">🏃</button>
+              <button type="button" class="emoji-option" data-emoji="📚" aria-pressed="false" aria-label="Reading emoji">📚</button>
+              <button type="button" class="emoji-option" data-emoji="🌙" aria-pressed="false" aria-label="Sleep emoji">🌙</button>
+              <button type="button" class="emoji-option" data-emoji="🥗" aria-pressed="false" aria-label="Healthy food emoji">🥗</button>
+              <button type="button" class="emoji-option" data-emoji="✍️" aria-pressed="false" aria-label="Writing emoji">✍️</button>
+            </div>
+            <div class="add-habit-input-row">
+              <label for="habit-name-input" class="sr-only">Habit name</label>
+              <input
+                type="text"
+                id="habit-name-input"
+                class="habit-input"
+                placeholder="e.g., Practice JavaScript for 30 mins"
+                maxlength="60"
+                autocomplete="off"
+              >
+              <button type="submit" class="btn-add" id="add-habit-btn">+ Add Habit</button>
+            </div>
+            <p class="form-feedback" id="form-error" role="alert" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           5. Habit Cards Grid (Rendered dynamically by app.js)
            ===================================================================== -->
       <section class="habits-section" aria-label="Daily Habits Grid">
         <div class="section-header">
@@ -117,151 +171,11 @@
             <p class="section-desc">Track and complete your planned routines for today.</p>
           </div>
           <div class="section-count">
-            <span class="count-pill">5 Total Active</span>
+            <span class="count-pill" id="total-habits-pill">0 Total Active</span>
           </div>
         </div>
 
-        <div class="habits-grid">
-
-          <!-- Habit Card 1 -->
-          <article class="habit-card">
-            <div class="card-header">
-              <div class="habit-icon-wrapper">
-                <span class="habit-emoji" aria-hidden="true">🧘</span>
-              </div>
-              <span class="streak-pill">
-                <span class="fire-icon" aria-hidden="true">🔥</span> 12 days
-              </span>
-            </div>
-            <div class="card-body">
-              <h3 class="habit-name">Morning Meditation</h3>
-              <p class="habit-description">15 minutes mindful breathing &amp; mental clarity</p>
-              <div class="card-meta">
-                <span class="tag-pill">Mindfulness</span>
-                <span class="schedule-pill">Daily &bull; Morning</span>
-              </div>
-            </div>
-            <div class="card-footer">
-              <button type="button" class="btn-complete">Complete</button>
-            </div>
-          </article>
-
-          <!-- Habit Card 2 -->
-          <article class="habit-card">
-            <div class="card-header">
-              <div class="habit-icon-wrapper">
-                <span class="habit-emoji" aria-hidden="true">💧</span>
-              </div>
-              <span class="streak-pill">
-                <span class="fire-icon" aria-hidden="true">🔥</span> 8 days
-              </span>
-            </div>
-            <div class="card-body">
-              <h3 class="habit-name">Drink 2.5L Water</h3>
-              <p class="habit-description">Stay energized and hydrated throughout the day</p>
-              <div class="card-meta">
-                <span class="tag-pill">Health</span>
-                <span class="schedule-pill">Daily &bull; All day</span>
-              </div>
-            </div>
-            <div class="card-footer">
-              <button type="button" class="btn-complete">Complete</button>
-            </div>
-          </article>
-
-          <!-- Habit Card 3 -->
-          <article class="habit-card">
-            <div class="card-header">
-              <div class="habit-icon-wrapper">
-                <span class="habit-emoji" aria-hidden="true">💻</span>
-              </div>
-              <span class="streak-pill">
-                <span class="fire-icon" aria-hidden="true">🔥</span> 7 days
-              </span>
-            </div>
-            <div class="card-body">
-              <h3 class="habit-name">Code 1 Hour</h3>
-              <p class="habit-description">CodGen frontend internship task &amp; web projects</p>
-              <div class="card-meta">
-                <span class="tag-pill">Career</span>
-                <span class="schedule-pill">Daily &bull; Afternoon</span>
-              </div>
-            </div>
-            <div class="card-footer">
-              <button type="button" class="btn-complete">Complete</button>
-            </div>
-          </article>
-
-          <!-- Habit Card 4 -->
-          <article class="habit-card">
-            <div class="card-header">
-              <div class="habit-icon-wrapper">
-                <span class="habit-emoji" aria-hidden="true">🏃</span>
-              </div>
-              <span class="streak-pill">
-                <span class="fire-icon" aria-hidden="true">🔥</span> 5 days
-              </span>
-            </div>
-            <div class="card-body">
-              <h3 class="habit-name">30-Min Workout</h3>
-              <p class="habit-description">Core resistance exercises and evening stretching</p>
-              <div class="card-meta">
-                <span class="tag-pill">Fitness</span>
-                <span class="schedule-pill">Daily &bull; Evening</span>
-              </div>
-            </div>
-            <div class="card-footer">
-              <button type="button" class="btn-complete">Complete</button>
-            </div>
-          </article>
-
-          <!-- Habit Card 5 -->
-          <article class="habit-card">
-            <div class="card-header">
-              <div class="habit-icon-wrapper">
-                <span class="habit-emoji" aria-hidden="true">📚</span>
-              </div>
-              <span class="streak-pill">
-                <span class="fire-icon" aria-hidden="true">🔥</span> 9 days
-              </span>
-            </div>
-            <div class="card-body">
-              <h3 class="habit-name">Read 20 Pages</h3>
-              <p class="habit-description">Read non-fiction, psychology, or technical books</p>
-              <div class="card-meta">
-                <span class="tag-pill">Learning</span>
-                <span class="schedule-pill">Daily &bull; Night</span>
-              </div>
-            </div>
-            <div class="card-footer">
-              <button type="button" class="btn-complete">Complete</button>
-            </div>
-          </article>
-
-          <!-- Habit Card 6 -->
-          <article class="habit-card">
-            <div class="card-header">
-              <div class="habit-icon-wrapper">
-                <span class="habit-emoji" aria-hidden="true">🌙</span>
-              </div>
-              <span class="streak-pill">
-                <span class="fire-icon" aria-hidden="true">🔥</span> 4 days
-              </span>
-            </div>
-            <div class="card-body">
-              <h3 class="habit-name">Sleep by 11 PM</h3>
-              <p class="habit-description">Screen off 30m prior for deep restorative sleep</p>
-              <div class="card-meta">
-                <span class="tag-pill">Wellness</span>
-                <span class="schedule-pill">Daily &bull; Bedtime</span>
-              </div>
-            </div>
-            <div class="card-footer">
-              <button type="button" class="btn-complete">Complete</button>
-            </div>
-          </article>
-
-        </div>
+        <div class="habits-grid" id="habits-grid"></div>
       </section>
 
     </div>
