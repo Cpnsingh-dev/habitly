@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Habitly - A modern, interactive, and responsive daily habit tracker with streaks, weekly progress chart, and filters for CodGen Frontend Internship Week 3.">
+  <meta name="description"
+    content="Habitly - A modern, interactive, and responsive daily habit tracker with streaks, weekly progress chart, and filters for CodGen Frontend Internship Week 3.">
   <title>Habitly — Daily Habit Tracker</title>
-  
+
   <!-- Inter font from Google Fonts as per Design Guide -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
+
 <body>
 
   <!-- =========================================================================
@@ -43,7 +46,7 @@
 
       <!-- Hero Greeting -->
       <div class="page-intro">
-        <h1 class="page-title">Welcome back, Chandra! 👋</h1>
+        <h1 class="page-title">Welcome back, Chandra Pratap Narayan! 👋</h1>
         <p class="page-subtitle">Small daily habits lead to remarkable long-term results. Keep up the momentum!</p>
       </div>
 
@@ -58,7 +61,8 @@
             <blockquote class="quote-text" id="quote-text">Loading...</blockquote>
             <p class="quote-author" id="quote-author"></p>
           </div>
-          <button type="button" class="btn-quote-refresh" id="quote-refresh" aria-label="Load another quote" title="New quote">
+          <button type="button" class="btn-quote-refresh" id="quote-refresh" aria-label="Load another quote"
+            title="New quote">
             ↻ New Quote
           </button>
         </article>
@@ -153,25 +157,27 @@
           </div>
           <form id="add-habit-form" class="add-habit-form" novalidate>
             <div class="emoji-picker" id="emoji-picker" role="group" aria-label="Choose habit emoji">
-              <button type="button" class="emoji-option is-selected" data-emoji="🧘" aria-pressed="true" aria-label="Meditation emoji">🧘</button>
-              <button type="button" class="emoji-option" data-emoji="💧" aria-pressed="false" aria-label="Water emoji">💧</button>
-              <button type="button" class="emoji-option" data-emoji="💻" aria-pressed="false" aria-label="Coding emoji">💻</button>
-              <button type="button" class="emoji-option" data-emoji="🏃" aria-pressed="false" aria-label="Running emoji">🏃</button>
-              <button type="button" class="emoji-option" data-emoji="📚" aria-pressed="false" aria-label="Reading emoji">📚</button>
-              <button type="button" class="emoji-option" data-emoji="🌙" aria-pressed="false" aria-label="Sleep emoji">🌙</button>
-              <button type="button" class="emoji-option" data-emoji="🥗" aria-pressed="false" aria-label="Healthy food emoji">🥗</button>
-              <button type="button" class="emoji-option" data-emoji="✍️" aria-pressed="false" aria-label="Writing emoji">✍️</button>
+              <button type="button" class="emoji-option is-selected" data-emoji="🧘" aria-pressed="true"
+                aria-label="Meditation emoji">🧘</button>
+              <button type="button" class="emoji-option" data-emoji="💧" aria-pressed="false"
+                aria-label="Water emoji">💧</button>
+              <button type="button" class="emoji-option" data-emoji="💻" aria-pressed="false"
+                aria-label="Coding emoji">💻</button>
+              <button type="button" class="emoji-option" data-emoji="🏃" aria-pressed="false"
+                aria-label="Running emoji">🏃</button>
+              <button type="button" class="emoji-option" data-emoji="📚" aria-pressed="false"
+                aria-label="Reading emoji">📚</button>
+              <button type="button" class="emoji-option" data-emoji="🌙" aria-pressed="false"
+                aria-label="Sleep emoji">🌙</button>
+              <button type="button" class="emoji-option" data-emoji="🥗" aria-pressed="false"
+                aria-label="Healthy food emoji">🥗</button>
+              <button type="button" class="emoji-option" data-emoji="✍️" aria-pressed="false"
+                aria-label="Writing emoji">✍️</button>
             </div>
             <div class="add-habit-input-row">
               <label for="habit-name-input" class="sr-only">Habit name</label>
-              <input
-                type="text"
-                id="habit-name-input"
-                class="habit-input"
-                placeholder="e.g., Practice JavaScript for 30 mins"
-                maxlength="60"
-                autocomplete="off"
-              >
+              <input type="text" id="habit-name-input" class="habit-input"
+                placeholder="e.g., Practice JavaScript for 30 mins" maxlength="60" autocomplete="off">
               <button type="submit" class="btn-add" id="add-habit-btn">+ Add Habit</button>
             </div>
             <p class="form-feedback" id="form-error" role="alert" aria-live="polite"></p>
@@ -210,10 +216,12 @@
   <footer class="app-footer">
     <div class="container footer-container">
       <p class="footer-text">
-        Built with the <a href="https://codgen.in" target="_blank" rel="noopener noreferrer">CodGen Frontend Internship | codgen.in</a>
+        Built with the <a href="https://codgen.in" target="_blank" rel="noopener noreferrer">CodGen Frontend Internship
+          | codgen.in</a>
       </p>
     </div>
   </footer>
 
 </body>
+
 </html>
