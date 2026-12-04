@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Habitly - A modern, interactive, and responsive daily habit tracker built with HTML, CSS, and JavaScript for CodGen Frontend Internship Week 2.">
+  <meta name="description" content="Habitly - A modern, interactive, and responsive daily habit tracker with streaks, weekly progress chart, and filters for CodGen Frontend Internship Week 3.">
   <title>Habitly — Daily Habit Tracker</title>
   
   <!-- Inter font from Google Fonts as per Design Guide -->
@@ -65,7 +65,7 @@
       </section>
 
       <!-- =====================================================================
-           3. Summary Row: Live 'Done today' + Week 3 preview cards
+           3. Summary Row: Live 'Done today', 'Best streak', and 'This week'
            ===================================================================== -->
       <section class="summary-section" aria-label="Summary Statistics">
         <div class="summary-grid">
@@ -87,7 +87,7 @@
             </div>
           </article>
 
-          <!-- Stat Card 2: Total check-ins / Best streak (Week 3) -->
+          <!-- Stat Card 2: Best streak (Live) -->
           <article class="stat-card">
             <div class="stat-card-header">
               <span class="stat-label">Best streak</span>
@@ -96,15 +96,15 @@
               </div>
             </div>
             <div class="stat-value-wrap">
-              <p class="stat-value">—</p>
-              <span class="stat-badge badge-streak">Week 3</span>
+              <p class="stat-value" id="best-streak-value">0 days</p>
+              <span class="stat-badge badge-streak" id="best-streak-badge">Start today</span>
             </div>
             <div class="stat-progress-track" aria-hidden="true">
-              <div class="stat-progress-bar" style="width: 0%;"></div>
+              <div class="stat-progress-bar stat-progress-amber" id="best-streak-progress" style="width: 0%;"></div>
             </div>
           </article>
 
-          <!-- Stat Card 3: Weekly chart / This week (Week 3) -->
+          <!-- Stat Card 3: This week (Live) -->
           <article class="stat-card">
             <div class="stat-card-header">
               <span class="stat-label">This week</span>
@@ -113,14 +113,32 @@
               </div>
             </div>
             <div class="stat-value-wrap">
-              <p class="stat-value">—</p>
-              <span class="stat-badge">Week 3</span>
+              <p class="stat-value" id="this-week-value">0%</p>
+              <span class="stat-badge" id="this-week-badge">Last 7 days</span>
             </div>
             <div class="stat-progress-track" aria-hidden="true">
-              <div class="stat-progress-bar" style="width: 0%;"></div>
+              <div class="stat-progress-bar" id="this-week-progress" style="width: 0%;"></div>
             </div>
           </article>
 
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           3b. Weekly Progress Chart (Last 7 days, pure HTML + CSS)
+           ===================================================================== -->
+      <section class="chart-section" aria-label="Weekly Progress Chart">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h2 class="chart-title">Weekly Progress</h2>
+              <p class="chart-subtitle">Daily completion percentage over the last 7 days</p>
+            </div>
+            <span class="chart-legend">
+              <span class="legend-dot" aria-hidden="true"></span> Today
+            </span>
+          </div>
+          <div class="weekly-chart" id="weekly-chart" role="img" aria-label="7-day habit completion bar chart"></div>
         </div>
       </section>
 
@@ -170,7 +188,12 @@
             <h2 class="section-title">Today's Habits</h2>
             <p class="section-desc">Track and complete your planned routines for today.</p>
           </div>
-          <div class="section-count">
+          <div class="habits-controls">
+            <div class="filter-group" id="filter-group" role="group" aria-label="Filter habits">
+              <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done today</button>
+              <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+            </div>
             <span class="count-pill" id="total-habits-pill">0 Total Active</span>
           </div>
         </div>

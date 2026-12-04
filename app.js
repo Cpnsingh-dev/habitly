@@ -1,5 +1,3 @@
-
-
 const STORAGE_KEY = 'habitly_habits_v1';
 const QUOTE_API_URL = 'https://dummyjson.com/quotes/random';
 
@@ -85,6 +83,7 @@ const FALLBACK_QUOTES = [
 
 let habits = [];
 let selectedEmoji = '🧘';
+let currentFilter = 'all';
 let lastFallbackIndex = -1;
 
 const headerDateEl = document.getElementById('header-date');
@@ -95,6 +94,17 @@ const quoteRefreshBtn = document.getElementById('quote-refresh');
 const doneTodayValueEl = document.getElementById('done-today-value');
 const doneTodayBadgeEl = document.getElementById('done-today-badge');
 const doneTodayProgressEl = document.getElementById('done-today-progress');
+
+const bestStreakValueEl = document.getElementById('best-streak-value');
+const bestStreakBadgeEl = document.getElementById('best-streak-badge');
+const bestStreakProgressEl = document.getElementById('best-streak-progress');
+
+const thisWeekValueEl = document.getElementById('this-week-value');
+const thisWeekBadgeEl = document.getElementById('this-week-badge');
+const thisWeekProgressEl = document.getElementById('this-week-progress');
+
+const weeklyChartEl = document.getElementById('weekly-chart');
+const filterGroupEl = document.getElementById('filter-group');
 const totalHabitsPillEl = document.getElementById('total-habits-pill');
 
 const addHabitForm = document.getElementById('add-habit-form');
@@ -104,14 +114,127 @@ const formErrorEl = document.getElementById('form-error');
 const habitsGridEl = document.getElementById('habits-grid');
 
 /**
- * Return today's local date in YYYY-MM-DD format.
+ * Return local date string (YYYY-MM-DD) for `daysAgo` days before today.
  */
-function getTodayDate() {
-  return new Date().toLocaleDateString('en-CA');
+function getDateString(daysAgo = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  return d.toLocaleDateString('en-CA');
 }
 
 /**
- * Format today's date for the header pill (e.g., "Monday, 30 November").
+ * Return short weekday label (e.g., "Mon") for `daysAgo` days before today.
+ */
+function getDayLabel(daysAgo = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  return d.toLocaleDateString('en-US', { weekday: 'short' });
+}
+
+/**
+ * Return today's local date in YYYY-MM-DD format.
+ */
+function getTodayDate() {
+  return getDateString(0);
+}
+
+/**
+ * Format singular/plural day count text.
+ */
+function formatDayCount(count) {
+  return `${count} ${count === 1 ? 'day' : 'days'}`;
+}
+
+/**
+ * Calculate the current consecutive-day streak from an array of YYYY-MM-DD dates.
+ * If today is not completed yet, counting starts from yesterday so streaks
+ * do not reset to 0 every morning.
+ */
+function calculateStreak(completedDates) {
+  if (!Array.isArray(completedDates) || completedDates.length === 0) {
+    return 0;
+  }
+
+  const dateSet = new Set(completedDates);
+  let daysAgo = dateSet.has(getDateString(0)) ? 0 : 1;
+  let streak = 0;
+
+  while (dateSet.has(getDateString(daysAgo))) {
+    streak += 1;
+    daysAgo += 1;
+  }
+
+  return streak;
+}
+
+/**
+ * Find the highest current streak across all habits.
+ */
+function getBestStreak(habitList) {
+  return habitList.reduce(
+    (max, habit) => Math.max(max, calculateStreak(habit.completedDates)),
+    0
+  );
+}
+
+/**
+ * Compute daily completion percentages for the last 7 days (oldest to today).
+ */
+function getWeeklyChartData(habitList) {
+  const total = habitList.length;
+  const days = [];
+
+  for (let daysAgo = 6; daysAgo >= 0; daysAgo -= 1) {
+    const dateStr = getDateString(daysAgo);
+    const completedCount = habitList.filter(
+      (habit) => habit.completedDates.includes(dateStr)
+    ).length;
+    const percent = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+
+    days.push({
+      dateStr,
+      dayLabel: getDayLabel(daysAgo),
+      completedCount,
+      totalCount: total,
+      percent,
+      isToday: daysAgo === 0
+    });
+  }
+
+  return days;
+}
+
+/**
+ * Compute overall 7-day completion rate without dividing by zero.
+ */
+function getWeeklyCompletionRate(habitList, chartData) {
+  if (habitList.length === 0) {
+    return { rate: 0, totalCompleted: 0, totalPossible: 0 };
+  }
+
+  const totalCompleted = chartData.reduce((sum, day) => sum + day.completedCount, 0);
+  const totalPossible = habitList.length * 7;
+  const rate = Math.round((totalCompleted / totalPossible) * 100);
+
+  return { rate, totalCompleted, totalPossible };
+}
+
+/**
+ * Return habits matching the active filter ('all', 'done', or 'pending').
+ */
+function getFilteredHabits(habitList, filter) {
+  const today = getTodayDate();
+  if (filter === 'done') {
+    return habitList.filter((habit) => habit.completedDates.includes(today));
+  }
+  if (filter === 'pending') {
+    return habitList.filter((habit) => !habit.completedDates.includes(today));
+  }
+  return habitList;
+}
+
+/**
+ * Format today's date for the header pill (e.g., "Friday, 4 December").
  */
 function renderHeaderDate() {
   const now = new Date();
@@ -203,6 +326,8 @@ function saveHabits(list = habits) {
 function createHabitCard(habit) {
   const today = getTodayDate();
   const isCompletedToday = habit.completedDates.includes(today);
+  const streak = calculateStreak(habit.completedDates);
+
   const safeId = escapeHtml(habit.id);
   const safeName = escapeHtml(habit.name);
   const safeEmoji = escapeHtml(habit.emoji);
@@ -211,8 +336,7 @@ function createHabitCard(habit) {
   const safeSchedule = escapeHtml(habit.schedule || 'Daily');
 
   const cardClass = isCompletedToday ? 'habit-card is-completed' : 'habit-card';
-  const statusClass = isCompletedToday ? 'streak-pill is-done' : 'streak-pill';
-  const statusLabel = isCompletedToday ? '✓ Done today' : 'Pending';
+  const streakClass = streak > 0 ? 'streak-pill is-done' : 'streak-pill';
   const buttonClass = isCompletedToday ? 'btn-complete is-done' : 'btn-complete';
   const buttonText = isCompletedToday ? '✓ Completed' : 'Complete';
 
@@ -223,7 +347,9 @@ function createHabitCard(habit) {
           <span class="habit-emoji" aria-hidden="true">${safeEmoji}</span>
         </div>
         <div class="card-header-actions">
-          <span class="${statusClass}">${statusLabel}</span>
+          <span class="${streakClass}">
+            <span class="fire-icon" aria-hidden="true">🔥</span> ${formatDayCount(streak)}
+          </span>
           <button
             type="button"
             class="btn-delete"
@@ -260,24 +386,77 @@ function createHabitCard(habit) {
 }
 
 /**
- * Update the live summary stats ('Done today' and active count pill).
+ * Update all three live summary stat cards and the active count pill.
  */
-function updateSummary() {
+function renderSummary(chartData) {
   const today = getTodayDate();
   const total = habits.length;
   const doneCount = habits.filter((habit) => habit.completedDates.includes(today)).length;
-  const percent = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+  const todayPercent = total > 0 ? Math.round((doneCount / total) * 100) : 0;
 
   doneTodayValueEl.textContent = `${doneCount}/${total}`;
-  doneTodayBadgeEl.textContent = `${percent}% Done`;
-  doneTodayProgressEl.style.width = `${percent}%`;
+  doneTodayBadgeEl.textContent = `${todayPercent}% Done`;
+  doneTodayProgressEl.style.width = `${todayPercent}%`;
+
+  const bestStreak = getBestStreak(habits);
+  const bestStreakPercent = Math.min(100, Math.round((bestStreak / 7) * 100));
+  bestStreakValueEl.textContent = formatDayCount(bestStreak);
+  bestStreakBadgeEl.textContent = bestStreak > 0 ? 'Personal Best' : 'Start today';
+  bestStreakProgressEl.style.width = `${bestStreakPercent}%`;
+
+  const weeklyStats = getWeeklyCompletionRate(habits, chartData);
+  thisWeekValueEl.textContent = `${weeklyStats.rate}%`;
+  thisWeekBadgeEl.textContent =
+    weeklyStats.totalPossible > 0
+      ? `${weeklyStats.totalCompleted}/${weeklyStats.totalPossible} checks`
+      : 'Last 7 days';
+  thisWeekProgressEl.style.width = `${weeklyStats.rate}%`;
+
   totalHabitsPillEl.textContent = `${total} Total Active`;
 }
 
 /**
- * Render all habit cards (or friendly empty state) and refresh summary stats.
+ * Render the 7-day CSS bar chart.
  */
-function render() {
+function renderWeeklyChart(chartData) {
+  weeklyChartEl.innerHTML = chartData
+    .map((day) => {
+      const colClass = day.isToday ? 'chart-bar-col is-today' : 'chart-bar-col';
+      const label = `${day.dayLabel} (${day.dateStr}): ${day.completedCount}/${day.totalCount} habits (${day.percent}%)`;
+      const todayTag = day.isToday
+        ? '<span class="chart-bar-today-tag">Today</span>'
+        : '';
+
+      return `
+        <div class="${colClass}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">
+          <span class="chart-bar-value">${day.percent}%</span>
+          <div class="chart-bar-track">
+            <div class="chart-bar-fill" style="height: ${day.percent}%;"></div>
+          </div>
+          <span class="chart-bar-day">${escapeHtml(day.dayLabel)}</span>
+          ${todayTag}
+        </div>
+      `;
+    })
+    .join('');
+}
+
+/**
+ * Sync active state across the filter buttons.
+ */
+function renderFilterButtons() {
+  const buttons = filterGroupEl.querySelectorAll('.filter-btn');
+  buttons.forEach((button) => {
+    const isActive = button.dataset.filter === currentFilter;
+    button.classList.toggle('is-active', isActive);
+    button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+}
+
+/**
+ * Render the habit cards grid (respecting empty state and active filter).
+ */
+function renderHabitsGrid() {
   if (habits.length === 0) {
     habitsGridEl.innerHTML = `
       <div class="empty-state">
@@ -288,11 +467,42 @@ function render() {
         </p>
       </div>
     `;
-  } else {
-    habitsGridEl.innerHTML = habits.map(createHabitCard).join('');
+    return;
   }
 
-  updateSummary();
+  const visibleHabits = getFilteredHabits(habits, currentFilter);
+  if (visibleHabits.length === 0) {
+    const isDoneFilter = currentFilter === 'done';
+    const title = isDoneFilter
+      ? 'No completed habits yet today'
+      : 'All habits completed today!';
+    const desc = isDoneFilter
+      ? 'Complete a habit from All or Pending and it will show up here.'
+      : 'Great job — every habit on your list is checked off for today.';
+
+    habitsGridEl.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon" aria-hidden="true">${isDoneFilter ? '⏳' : '🎉'}</div>
+        <h3 class="empty-state-title">${title}</h3>
+        <p class="empty-state-desc">${desc}</p>
+        <button type="button" class="btn-show-all" data-action="reset-filter">Show All Habits</button>
+      </div>
+    `;
+    return;
+  }
+
+  habitsGridEl.innerHTML = visibleHabits.map(createHabitCard).join('');
+}
+
+/**
+ * Render the entire UI from the current habits array and active filter.
+ */
+function render() {
+  const chartData = getWeeklyChartData(habits);
+  renderSummary(chartData);
+  renderWeeklyChart(chartData);
+  renderFilterButtons();
+  renderHabitsGrid();
 }
 
 /**
@@ -447,6 +657,16 @@ function init() {
     });
   });
 
+  filterGroupEl.addEventListener('click', (event) => {
+    const button = event.target.closest('.filter-btn');
+    if (!button) {
+      return;
+    }
+
+    currentFilter = button.dataset.filter || 'all';
+    render();
+  });
+
   habitNameInput.addEventListener('input', () => {
     if (formErrorEl.textContent) {
       setFormError('');
@@ -466,6 +686,9 @@ function init() {
       toggleHabitToday(id);
     } else if (action === 'delete') {
       deleteHabit(id);
+    } else if (action === 'reset-filter') {
+      currentFilter = 'all';
+      render();
     }
   });
 

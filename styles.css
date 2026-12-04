@@ -400,6 +400,143 @@ body {
   transition: width 0.35s ease;
 }
 
+.stat-progress-amber {
+  background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);
+}
+
+/* --------------------------------------------------------------------------
+   5a. Weekly Progress Chart (Last 7 Days)
+   -------------------------------------------------------------------------- */
+.chart-section {
+  margin-bottom: var(--space-40);
+}
+
+.chart-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-24);
+  box-shadow: var(--shadow-soft);
+}
+
+.chart-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-bottom: var(--space-24);
+  flex-wrap: wrap;
+}
+
+.chart-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.02em;
+}
+
+.chart-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.chart-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-teal-hover);
+  background-color: var(--color-teal-light);
+  border: 1px solid var(--color-teal-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-teal);
+}
+
+.weekly-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-16);
+  align-items: end;
+  padding-top: var(--space-8);
+}
+
+.chart-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.chart-bar-value {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.chart-bar-col.is-today .chart-bar-value {
+  color: var(--color-teal-hover);
+}
+
+.chart-bar-track {
+  width: 100%;
+  max-width: 48px;
+  height: 140px;
+  background-color: var(--color-border-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 3px;
+}
+
+.chart-bar-col.is-today .chart-bar-track {
+  background-color: var(--color-teal-light);
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.14);
+}
+
+.chart-bar-fill {
+  width: 100%;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #1E3A63 0%, #0B1F3A 100%);
+  transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 0;
+}
+
+.chart-bar-col.is-today .chart-bar-fill {
+  background: linear-gradient(180deg, #14B8A6 0%, #0D9488 100%);
+}
+
+.chart-bar-day {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.chart-bar-col.is-today .chart-bar-day {
+  color: var(--color-navy);
+  font-weight: 800;
+}
+
+.chart-bar-today-tag {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-teal-hover);
+  line-height: 1;
+}
+
 /* --------------------------------------------------------------------------
    5b. Add Habit Section
    -------------------------------------------------------------------------- */
@@ -569,6 +706,48 @@ body {
   font-size: 0.9375rem;
   color: var(--color-text-muted);
   margin-top: 4px;
+}
+
+.habits-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04);
+}
+
+.filter-btn {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover {
+  color: var(--color-navy);
+  background-color: var(--color-bg);
+}
+
+.filter-btn.is-active {
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(11, 31, 58, 0.18);
 }
 
 .count-pill {
@@ -797,9 +976,27 @@ body {
 }
 
 .streak-pill.is-done {
-  background-color: #ECFDF5;
-  color: #047857;
-  border-color: #A7F3D0;
+  background-color: #FFFBEB;
+  color: #B45309;
+  border-color: #FDE68A;
+}
+
+.btn-show-all {
+  margin-top: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background-color: var(--color-teal);
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-show-all:hover {
+  background-color: var(--color-teal-hover);
 }
 
 .btn-complete.is-done {
@@ -966,6 +1163,23 @@ body {
 
   .add-habit-input-row {
     flex-direction: column;
+  }
+
+  .chart-card {
+    padding: var(--space-16);
+  }
+
+  .weekly-chart {
+    gap: var(--space-8);
+  }
+
+  .chart-bar-track {
+    height: 112px;
+  }
+
+  .habits-controls {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
